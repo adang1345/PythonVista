@@ -4,8 +4,8 @@ Officially, Python 3.8 and above are not supported on Windows Vista SP2 and Wind
 
 ### Links to Latest Versions
 
-[3.15.2](https://github.com/adang1345/PythonVista/releases/tag/v3.15.2) &nbsp;
-[3.14.10](https://github.com/adang1345/PythonVista/releases/tag/v3.14.10) &nbsp;
+[3.15.3](https://github.com/adang1345/PythonVista/releases/tag/v3.15.3) &nbsp;
+[3.14.11](https://github.com/adang1345/PythonVista/releases/tag/v3.14.11) &nbsp;
 [3.13.18](https://github.com/adang1345/PythonVista/releases/tag/v3.13.18) &nbsp;
 [3.12.16](https://github.com/adang1345/PythonVista/releases/tag/v3.12.16) &nbsp;
 [3.11.18](https://github.com/adang1345/PythonVista/releases/tag/v3.11.18) &nbsp;

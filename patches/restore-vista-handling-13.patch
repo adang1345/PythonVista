@@ -1,7 +1,7 @@
 diff --git a/Include/internal/pycore_runtime_structs.h b/Include/internal/pycore_runtime_structs.h
 --- a/Include/internal/pycore_runtime_structs.h
 +++ b/Include/internal/pycore_runtime_structs.h
-@@ -79,9 +79,19 @@ typedef struct {
+@@ -91,9 +91,19 @@ typedef struct {
      PyTime_t denom;
  } _PyTimeFraction;
  
@@ -21,7 +21,7 @@ diff --git a/Include/internal/pycore_runtime_structs.h b/Include/internal/pycore
  #else
      char _unused;
  #endif
-@@ -125,6 +135,10 @@ struct _Py_static_objects {
+@@ -137,6 +147,10 @@ struct _Py_static_objects {
      } singletons;
  };
  
@@ -32,7 +32,7 @@ diff --git a/Include/internal/pycore_runtime_structs.h b/Include/internal/pycore
  /* Full Python runtime state */
  
  /* _PyRuntimeState holds the global state for the CPython runtime.
-@@ -270,6 +284,9 @@ struct pyruntimestate {
+@@ -278,6 +292,9 @@ struct pyruntimestate {
      struct _Py_unicode_runtime_state unicode_state;
      struct _types_runtime_state types;
      struct _Py_time_runtime_state time;
@@ -96,7 +96,7 @@ diff --git a/Modules/_winapi.c b/Modules/_winapi.c
  } WinApiState;
  
  static inline WinApiState*
-@@ -2971,7 +2974,7 @@ _winapi_CopyFile2_impl(PyObject *module, LPCWSTR existing_file_name,
+@@ -2954,7 +2957,7 @@ _winapi_CopyFile2_impl(PyObject *module, LPCWSTR existing_file_name,
      }
      */
      Py_BEGIN_ALLOW_THREADS;
@@ -105,7 +105,7 @@ diff --git a/Modules/_winapi.c b/Modules/_winapi.c
      Py_END_ALLOW_THREADS;
      /* For future implementation.
      if (progress_routine != Py_None) {
-@@ -3151,11 +3154,15 @@ static PyMethodDef winapi_functions[] = {
+@@ -3034,11 +3037,15 @@ static PyMethodDef winapi_functions[] = {
      _WINAPI_GETFILETYPE_METHODDEF
      _WINAPI__MIMETYPES_READ_WINDOWS_REGISTRY_METHODDEF
      _WINAPI_NEEDCURRENTDIRECTORYFOREXEPATH_METHODDEF
@@ -122,7 +122,7 @@ diff --git a/Modules/_winapi.c b/Modules/_winapi.c
  #define WINAPI_CONSTANT(fmt, con) \
      do { \
          PyObject *value = Py_BuildValue(fmt, con); \
-@@ -3182,6 +3189,14 @@ static int winapi_exec(PyObject *m)
+@@ -3065,6 +3072,14 @@ static int winapi_exec(PyObject *m)
          return -1;
      }
  
@@ -140,7 +140,7 @@ diff --git a/Modules/_winapi.c b/Modules/_winapi.c
 diff --git a/Modules/posixmodule.c b/Modules/posixmodule.c
 --- a/Modules/posixmodule.c
 +++ b/Modules/posixmodule.c
-@@ -1195,6 +1195,14 @@ dir_fd_converter(PyObject *o, void *p)
+@@ -1166,6 +1166,14 @@ dir_fd_converter(PyObject *o, void *p)
      }
  }
  
@@ -155,7 +155,7 @@ diff --git a/Modules/posixmodule.c b/Modules/posixmodule.c
  typedef struct {
      PyObject *billion;
      PyObject *DirEntryType;
-@@ -1222,6 +1230,12 @@ typedef struct {
+@@ -1190,6 +1198,12 @@ typedef struct {
      // times() clock frequency in hertz; used by os.times()
      long ticks_per_second;
  #endif
@@ -168,7 +168,7 @@ diff --git a/Modules/posixmodule.c b/Modules/posixmodule.c
  } _posixstate;
  
  
-@@ -9952,7 +9966,6 @@ os_setpgrp_impl(PyObject *module)
+@@ -9500,7 +9514,6 @@ os_setpgrp_impl(PyObject *module)
  
  #ifdef MS_WINDOWS
  #include <winternl.h>
@@ -176,7 +176,7 @@ diff --git a/Modules/posixmodule.c b/Modules/posixmodule.c
  
  // The structure definition in winternl.h may be incomplete.
  // This structure is the full version from the MSDN documentation.
-@@ -10028,7 +10041,7 @@ win32_getppid_fast(void)
+@@ -9576,7 +9589,7 @@ win32_getppid_fast(void)
  }
  
  static PyObject*
@@ -185,7 +185,7 @@ diff --git a/Modules/posixmodule.c b/Modules/posixmodule.c
  {
      DWORD error;
      PyObject* result = NULL;
-@@ -10042,24 +10055,31 @@ win32_getppid(void)
+@@ -9590,24 +9603,31 @@ win32_getppid(void)
      }
  
      // If failure occurs in win32_getppid_fast(), fall back to using the PSS API.
@@ -232,8 +232,8 @@ diff --git a/Modules/posixmodule.c b/Modules/posixmodule.c
  }
  #endif /*MS_WINDOWS*/
  
-@@ -10079,7 +10099,7 @@ os_getppid_impl(PyObject *module)
- /*[clinic end generated code: output=43b2a946a8c603b4 input=e17c1de18f41316b]*/
+@@ -9627,7 +9647,7 @@ os_getppid_impl(PyObject *module)
+ /*[clinic end generated code: output=43b2a946a8c603b4 input=158cc6dd661d54d9]*/
  {
  #ifdef MS_WINDOWS
 -    return win32_getppid();
@@ -241,7 +241,7 @@ diff --git a/Modules/posixmodule.c b/Modules/posixmodule.c
  #else
      return PyLong_FromPid(getppid());
  #endif
-@@ -16013,7 +16033,14 @@ os_cpu_count_impl(PyObject *module)
+@@ -15536,7 +15556,14 @@ os_cpu_count_impl(PyObject *module)
      int ncpu = 0;
  #ifdef MS_WINDOWS
  # ifdef MS_WINDOWS_DESKTOP
@@ -257,7 +257,7 @@ diff --git a/Modules/posixmodule.c b/Modules/posixmodule.c
  # else
      ncpu = 0;
  # endif
-@@ -18893,6 +18920,21 @@ posixmodule_exec(PyObject *m)
+@@ -18421,6 +18448,21 @@ posixmodule_exec(PyObject *m)
      if (state->st_mode == NULL)
          return -1;
  
@@ -282,7 +282,7 @@ diff --git a/Modules/posixmodule.c b/Modules/posixmodule.c
 diff --git a/Modules/socketmodule.c b/Modules/socketmodule.c
 --- a/Modules/socketmodule.c
 +++ b/Modules/socketmodule.c
-@@ -5790,15 +5790,29 @@ sock_initobj_impl(PySocketSockObject *self, int family, int type, int proto,
+@@ -5785,15 +5785,29 @@ sock_initobj_impl(PySocketSockObject *self, int family, int type, int proto,
          }
  #ifdef MS_WINDOWS
          Py_BEGIN_ALLOW_THREADS
@@ -352,7 +352,7 @@ diff --git a/Modules/timemodule.c b/Modules/timemodule.c
          return NULL;
      }
      Py_RETURN_NONE;
-@@ -2140,6 +2147,10 @@ time_exec(PyObject *module)
+@@ -2139,6 +2146,10 @@ time_exec(PyObject *module)
              CloseHandle(timer);
          }
      }
@@ -363,7 +363,7 @@ diff --git a/Modules/timemodule.c b/Modules/timemodule.c
  #endif
  
  // gh-115714: Don't use times() on WASI.
-@@ -2225,7 +2236,7 @@ PyInit_time(void)
+@@ -2223,7 +2234,7 @@ PyInit_time(void)
  // On error, raise an exception and return -1.
  // On success, return 0.
  static int
@@ -372,7 +372,7 @@ diff --git a/Modules/timemodule.c b/Modules/timemodule.c
  {
      assert(timeout >= 0);
  
-@@ -2334,12 +2345,29 @@ pysleep(PyTime_t timeout)
+@@ -2332,12 +2343,29 @@ pysleep(PyTime_t timeout)
          return -1;
      }
  
@@ -441,19 +441,27 @@ diff --git a/PCbuild/pythoncore.vcxproj b/PCbuild/pythoncore.vcxproj
        <PreprocessorDefinitions Condition="$(IncludeExternals)">_Py_HAVE_ZLIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
        <PreprocessorDefinitions Condition="'$(UseJIT)' == 'true'">_Py_JIT;%(PreprocessorDefinitions)</PreprocessorDefinitions>
        <PreprocessorDefinitions Condition="'$(UseTIER2)' != '' and '$(UseTIER2)' != '0'">_Py_TIER2=$(UseTIER2);%(PreprocessorDefinitions)</PreprocessorDefinitions>
-@@ -113,7 +113,7 @@
-       <PreprocessorDefinitions Condition="'$(StackRefDebug)' == 'true'">Py_STACKREF_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+@@ -112,7 +112,7 @@
+       <PreprocessorDefinitions Condition="'$(DisableRemoteDebug)' != 'true'">Py_REMOTE_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
      </ClCompile>
      <Link>
 -      <AdditionalDependencies>version.lib;ws2_32.lib;pathcch.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
 +      <AdditionalDependencies>version.lib;ws2_32.lib;pathcch.lib;bcrypt.lib;psapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
        <AdditionalDependencies Condition="$(IncludeExternals)">zlib-ng$(PyDebugExt).lib;%(AdditionalDependencies)</AdditionalDependencies>
-       <AdditionalDependencies Condition="'$(UseJIT)' == 'true' and $(Platform) == 'ARM64'">$(GeneratedJitStencilsDir)jit_shim-aarch64-pc-windows-msvc.o;%(AdditionalDependencies)</AdditionalDependencies>
-       <AdditionalDependencies Condition="'$(UseJIT)' == 'true' and $(Platform) == 'Win32'">$(GeneratedJitStencilsDir)jit_shim-i686-pc-windows-msvc.o;%(AdditionalDependencies)</AdditionalDependencies>
+     </Link>
+   </ItemDefinitionGroup>
 diff --git a/Python/ceval.c b/Python/ceval.c
 --- a/Python/ceval.c
 +++ b/Python/ceval.c
-@@ -142,7 +142,7 @@ hardware_stack_limits(uintptr_t *base, uintptr_t *top, uintptr_t sp)
+@@ -33,6 +33,7 @@
+ #include "pycore_pyerrors.h"      // _PyErr_GetRaisedException()
+ #include "pycore_pystate.h"       // _PyInterpreterState_GET()
+ #include "pycore_range.h"         // _PyRangeIterObject
++#include "pycore_runtime.h"       // _PyRuntime
+ #include "pycore_setobject.h"     // _PySet_Update()
+ #include "pycore_sliceobject.h"   // _PyBuildSlice_ConsumeRefs
+ #include "pycore_sysmodule.h"     // _PySys_GetOptionalAttrString()
+@@ -448,7 +449,7 @@ hardware_stack_limits(uintptr_t *base, uintptr_t *top, uintptr_t sp)
  {
  #ifdef WIN32
      ULONG_PTR low, high;
@@ -462,21 +470,10 @@ diff --git a/Python/ceval.c b/Python/ceval.c
      *top = (uintptr_t)high;
      ULONG guarantee = 0;
      SetThreadStackGuarantee(&guarantee);
-diff --git a/Python/ceval.h b/Python/ceval.h
---- a/Python/ceval.h
-+++ b/Python/ceval.h
-@@ -32,6 +32,7 @@
- #include "pycore_pyerrors.h"      // _PyErr_GetRaisedException()
- #include "pycore_pystate.h"       // _PyInterpreterState_GET()
- #include "pycore_range.h"         // _PyRangeIterObject
-+#include "pycore_runtime.h"       // _PyRuntime
- #include "pycore_setobject.h"     // _PySet_Update()
- #include "pycore_sliceobject.h"   // _PyBuildSlice_ConsumeRefs
- #include "pycore_sysmodule.h"     // _PySys_GetOptionalAttrString()
 diff --git a/Python/fileutils.c b/Python/fileutils.c
 --- a/Python/fileutils.c
 +++ b/Python/fileutils.c
-@@ -1487,11 +1487,17 @@ set_inheritable(int fd, int inheritable, int raise, int *atomic_flag_works)
+@@ -1515,11 +1515,17 @@ set_inheritable(int fd, int inheritable, int raise, int *atomic_flag_works)
      else
          flags = 0;
  
@@ -498,7 +495,7 @@ diff --git a/Python/fileutils.c b/Python/fileutils.c
 diff --git a/Python/pystate.c b/Python/pystate.c
 --- a/Python/pystate.c
 +++ b/Python/pystate.c
-@@ -348,6 +348,21 @@ init_runtime(_PyRuntimeState *runtime,
+@@ -436,6 +436,21 @@ init_runtime(_PyRuntimeState *runtime,
      runtime->_initialized = 1;
  }
  
@@ -520,7 +517,7 @@ diff --git a/Python/pystate.c b/Python/pystate.c
  PyStatus
  _PyRuntimeState_Init(_PyRuntimeState *runtime)
  {
-@@ -375,6 +390,16 @@ _PyRuntimeState_Init(_PyRuntimeState *runtime)
+@@ -463,6 +478,16 @@ _PyRuntimeState_Init(_PyRuntimeState *runtime)
          return status;
      }
  
@@ -534,9 +531,9 @@ diff --git a/Python/pystate.c b/Python/pystate.c
 +    }
 +#endif
 +
-     init_runtime(runtime, open_code_hook, open_code_userdata, audit_hook_head,
-                  unicode_next_index);
- 
+     if (gilstate_tss_init(runtime) != 0) {
+         _PyRuntimeState_Fini(runtime);
+         return _PyStatus_NO_MEMORY();
 diff --git a/Python/pytime.c b/Python/pytime.c
 --- a/Python/pytime.c
 +++ b/Python/pytime.c
@@ -548,7 +545,7 @@ diff --git a/Python/pytime.c b/Python/pytime.c
  #endif
  
  #if defined(__APPLE__)
-@@ -966,18 +967,37 @@ py_get_system_clock(PyTime_t *tp, _Py_clock_info_t *info, int raise_exc)
+@@ -910,7 +911,12 @@ py_get_system_clock(PyTime_t *tp, _Py_clock_info_t *info, int raise_exc)
      FILETIME system_time;
      ULARGE_INTEGER large;
  
@@ -561,8 +558,9 @@ diff --git a/Python/pytime.c b/Python/pytime.c
 +    }
      large.u.LowPart = system_time.dwLowDateTime;
      large.u.HighPart = system_time.dwHighDateTime;
- 
-     PyTime_t ns = (large.QuadPart - SECS_BETWEEN_EPOCHS * HUNDRED_NS_PER_SEC) * 100;
+     /* 11,644,473,600,000,000,000: number of nanoseconds between
+@@ -919,11 +925,25 @@ py_get_system_clock(PyTime_t *tp, _Py_clock_info_t *info, int raise_exc)
+     PyTime_t ns = (large.QuadPart - 116444736000000000) * 100;
      *tp = ns;
      if (info) {
 -        // GetSystemTimePreciseAsFileTime() is implemented using
@@ -591,7 +589,7 @@ diff --git a/Python/pytime.c b/Python/pytime.c
          info->adjustable = 1;
      }
  
-@@ -1178,6 +1198,10 @@ PyStatus
+@@ -1124,6 +1144,10 @@ PyStatus
  _PyTime_Init(struct _Py_time_runtime_state *state)
  {
  #ifdef MS_WINDOWS

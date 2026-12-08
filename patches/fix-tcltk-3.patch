@@ -4,17 +4,17 @@ diff --git a/PCbuild/get_externals.bat b/PCbuild/get_externals.bat
 @@ -80,7 +80,6 @@ echo.Fetching external binaries...
  set binaries=
  if NOT "%IncludeLibffi%"=="false"  set binaries=%binaries% libffi-3.4.4
- if NOT "%IncludeSSL%"=="false"     set binaries=%binaries% openssl-bin-3.5.9
--if NOT "%IncludeTkinter%"=="false" set binaries=%binaries% tcltk-9.0.4.0
+ if NOT "%IncludeSSL%"=="false"     set binaries=%binaries% openssl-bin-3.5.10
+-if NOT "%IncludeTkinter%"=="false" set binaries=%binaries% tcltk-9.0.5.0
  if NOT "%IncludeSSLSrc%"=="false"  set binaries=%binaries% nasm-2.11.06
- if NOT "%IncludeLLVM%"=="false"    set binaries=%binaries% llvm-21.1.4.0
+ if NOT "%IncludeLLVM%"=="false"    set binaries=%binaries% llvm-19.1.7.0
  
-@@ -100,6 +99,21 @@ for %%b in (%binaries%) do (
+@@ -96,6 +95,21 @@ for %%b in (%binaries%) do (
      )
  )
  
 +set binaries=
-+if NOT "%IncludeTkinter%"=="false" set binaries=%binaries% tcltk-9.0.4.1
++if NOT "%IncludeTkinter%"=="false" set binaries=%binaries% tcltk-9.0.5.1
 +
 +for %%b in (%binaries%) do (
 +    if exist "%EXTERNALS_DIR%\%%b" (
@@ -38,8 +38,8 @@ diff --git a/PCbuild/tcltk.props b/PCbuild/tcltk.props
  <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
    <Import Project="pyproject.props" Condition="$(__PyProject_Props_Imported) != 'true'" />
    <PropertyGroup>
--    <TclVersion Condition="$(TclVersion) == ''">9.0.4.0</TclVersion>
-+    <TclVersion Condition="$(TclVersion) == ''">9.0.4.1</TclVersion>
+-    <TclVersion Condition="$(TclVersion) == ''">9.0.5.0</TclVersion>
++    <TclVersion Condition="$(TclVersion) == ''">9.0.5.1</TclVersion>
      <TkVersion Condition="$(TkVersion) == ''">$(TclVersion)</TkVersion>
      <TclMajorVersion>$([System.Version]::Parse($(TclVersion)).Major)</TclMajorVersion>
      <TclMinorVersion>$([System.Version]::Parse($(TclVersion)).Minor)</TclMinorVersion>

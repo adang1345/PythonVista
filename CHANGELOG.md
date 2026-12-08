@@ -1,3 +1,7 @@
+## 8 December 2026
+
+- Add 3.14.11 and 3.15.3.
+
 ## 3 November 2026
 
 - Rebuild 3.14.10 and 3.15.2 with a simpler fix to the `TryAcquireSRWLockExclusive` error.
